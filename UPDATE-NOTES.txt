@@ -1,0 +1,40 @@
+Website revision based on the annotated screenshots
+==================================================
+
+Removed the red-marked elements:
+- The lime hero sticker and circular badge.
+- The "Find your next favourite" button and its JavaScript handler.
+- The scrolling lime ticker strip.
+- The community and how-it-works room labels.
+- The oversized COMMON footer wordmark.
+
+Refined the orange-marked headings:
+- "A place for your art."
+- "Meet the artists." with a shorter introduction.
+- A consistent sans-serif heading style; the how-it-works title now reads
+  "Five steps to share your art."
+
+Preserved the updated Wolverhampton Arts & Culture logo, navigation, account
+and sign-in UI, introductory paragraph, medium filters, artwork presentation,
+"New this month" treatment, artist cards, and all five step cards.
+
+Changed existing files:
+- index.html
+- css/styles.css
+- js/app.js
+- README.md (removed an outdated reference to the deleted ticker)
+
+Preview
+-------
+Open index.html in a browser for the local demo. Alternatively, serve this
+folder with "python3 -m http.server 8000" and open http://localhost:8000.
+The original deployment and database files remain included. Nothing was
+deployed with a production database. The hosted gallery preview runs in demo mode.
+
+Validation
+----------
+Checked in Chromium at desktop, tablet and phone widths (360, 390, 768,
+1024 and 1440 pixels). Medium filters, artist filtering, artwork details,
+sign-in opening, demo login and the submission form work in local demo mode.
+No horizontal overflow at the checked widths or JavaScript page errors.
+The production MySQL connection was not tested; no backend changes were made.

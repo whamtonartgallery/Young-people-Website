@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COMMON · A community exhibition</title>
+  <meta name="description" content="COMMON is an open, monthly community art exhibition. Browse freely, share one work a month.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!-- Fonts: Fraunces (expressive display serif), Instrument Sans (clean grotesk
+       for reading) and DM Mono (museum wall-label style for eyebrows). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Keyboard users can jump past the header straight to the artworks. -->
+  <a class="skip-link" href="#exhibition">Skip to the exhibition</a>
+
+  <!-- ===================================================== HEADER -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Wolverhampton Arts and Culture, back to top">
+        <img class="brand__logo" src="assets/wolverhampton-arts-culture-logo.png" alt="Wolverhampton Arts & Culture">
+      </a>
+
+      <nav class="site-nav" aria-label="Main">
+        <a href="#exhibition" aria-current="page">Exhibition</a>
+        <a href="#community">The community</a>
+        <a href="#how">How it works</a>
+      </nav>
+
+      <div class="site-header__right">
+        <!-- Filled by app.js: "Open to everyone" when signed out, an account menu when signed in. -->
+        <div id="account" class="account"><span class="account__open">Open to everyone</span></div>
+        <button id="share-btn" class="btn btn--primary btn--header" type="button">
+          <span class="btn__label">Share your work</span> <span aria-hidden="true">↑</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================== HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow" id="hero-eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-month-upper>THIS MONTH</span> DROP · OPEN TO EVERYONE</p>
+
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line">A place for</span>
+        <span class="hero__line hero__line--accent">your art.</span>
+      </h1>
+
+      <p class="hero__lede">A monthly, open-door exhibition. <span class="hand-underline">Come in. No account needed.</span> Wander, linger, and when you're ready, hang one work of your own each month.</p>
+    </section>
+
+    <!-- ===================================================== EXHIBITION -->
+    <section id="exhibition" class="exhibition" aria-labelledby="exhibition-title" tabindex="-1">
+      <h2 id="exhibition-title" class="visually-hidden">The exhibition</h2>
+
+      <div class="filters">
+        <!-- Buttons are generated from CommonData.CATEGORIES so labels live in one place. -->
+        <div id="filter-pills" class="filters__pills" role="group" aria-label="Filter by medium"></div>
+        <div id="artist-filter" class="filters__artist" hidden></div>
+      </div>
+
+      <!-- Screen readers hear how many works are showing after each filter change. -->
+      <p id="grid-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <div id="grid" class="masonry"></div>
+    </section>
+
+    <!-- ===================================================== THE COMMUNITY -->
+    <section id="community" class="section community" aria-labelledby="community-title" tabindex="-1">
+      <div class="section__head">
+        <h2 id="community-title" class="section__title">Meet the artists.</h2>
+        <p class="section__lede">Discover the people behind the work. Choose an artist to explore their pieces.</p>
+      </div>
+      <ul id="community-list" class="placards placards--artists"></ul>
+    </section>
+
+    <!-- ===================================================== HOW IT WORKS -->
+    <section id="how" class="section how" aria-labelledby="how-title" tabindex="-1">
+      <div class="section__head">
+        <h2 id="how-title" class="section__title">Five steps to share your art.</h2>
+      </div>
+      <ol class="placards placards--steps">
+        <li class="placard">
+          <span class="placard__num">01</span>
+          <h3 class="placard__title">Browse</h3>
+          <p>Walk the exhibition freely. No account, no pop-ups, no catch.</p>
+        </li>
+        <li class="placard">
+          <span class="placard__num">02</span>
+          <h3 class="placard__title">Sign in</h3>
+          <p>Only when you want to share. Your email and a password is enough.</p>
+        </li>
+        <li class="placard">
+          <span class="placard__num">03</span>
+          <h3 class="placard__title">Submit once a month</h3>
+          <p>One work per calendar month, so every piece gets room to breathe.</p>
+        </li>
+        <li class="placard">
+          <span class="placard__num">04</span>
+          <h3 class="placard__title">Moderator review</h3>
+          <p>A person checks it's yours and well described. It stays private until then.</p>
+        </li>
+        <li class="placard">
+          <span class="placard__num">05</span>
+          <h3 class="placard__title">Published</h3>
+          <p>Your work hangs first in the room, marked “New this month”.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- ===================================================== FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__row">
+      <p>An open exhibition. One artwork each month. Reviewed before it goes live.</p>
+      <p class="site-footer__links">
+        <a href="moderator.html">Moderator review queue ↗</a>
+        <button id="demo-toggle" class="link-quiet" type="button">Demo controls <kbd>D</kbd></button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       DIALOGS
+       We use the native <dialog> element opened with showModal(): the browser
+       makes everything behind it inert (unclickable, unfocusable), which is
+       the core of focus trapping. app.js adds Tab wrapping and an animated
+       Esc-to-close on top.
+       ================================================================== -->
+
+  <!-- ----------------------------------------------- 2. Artwork detail -->
+  <dialog id="detail" class="dialog dialog--detail" aria-labelledby="detail-title">
+    <div class="detail">
+      <div class="detail__bar">
+        <button class="link-quiet" type="button" data-close>← Back to exhibition</button>
+        <p class="detail__counter" aria-live="polite"><span class="visually-hidden">Artwork </span><span id="detail-counter">01 / 06</span></p>
+        <button class="icon-btn" type="button" data-close aria-label="Close artwork">✕</button>
+      </div>
+      <div class="detail__body">
+        <div class="detail__wall">
+          <figure class="detail__frame" id="detail-frame">
+            <img id="detail-img" src="" alt="" width="800" height="1000">
+          </figure>
+        </div>
+        <div class="detail__info" id="detail-info">
+          <p class="eyebrow" id="detail-eyebrow">EXHIBITION</p>
+          <h2 class="detail__title" id="detail-title">Title</h2>
+          <button class="detail__artist" id="detail-artist" type="button"></button>
+          <p class="detail__desc" id="detail-desc"></p>
+          <hr class="rule">
+          <dl class="detail__meta">
+            <div><dt>Medium</dt><dd id="detail-medium"></dd></div>
+            <div><dt>Year</dt><dd id="detail-year"></dd></div>
+          </dl>
+          <details class="detail__alt">
+            <summary>Image description</summary>
+            <p id="detail-alt"></p>
+          </details>
+          <div class="detail__actions">
+            <button class="link-arrow" id="detail-share" type="button">Share artwork <span aria-hidden="true">↗</span></button>
+            <button class="link-arrow" id="detail-next" type="button">Next work <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="detail__hint" aria-hidden="true">Use ← → to move between works, Esc to close.</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ----------------------------------------------- 3. Sign in / create account -->
+  <dialog id="signin" class="dialog dialog--card dialog--narrow" aria-labelledby="signin-title">
+    <form id="signin-form" class="card-form" novalidate>
+      <button class="icon-btn dialog__x" type="button" data-close aria-label="Close">✕</button>
+      <p class="eyebrow">YOUR FIRST EXHIBITION STARTS HERE</p>
+      <h2 id="signin-title" class="dialog__title">Make room for your work.</h2>
+      <p class="dialog__sub" id="signin-sub">Sign in to submit. Browsing is always open.</p>
+
+      <div id="signin-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+      <div class="field" id="field-handle" hidden>
+        <label for="signin-handle">Artist name</label>
+        <div class="input-prefix"><span aria-hidden="true">@</span><input id="signin-handle" name="handle" autocomplete="username" aria-describedby="signin-handle-hint signin-handle-error" spellcheck="false"></div>
+        <p class="field__hint" id="signin-handle-hint">How your work will be credited, e.g. @alex.draws</p>
+        <p class="field__error" id="signin-handle-error"></p>
+      </div>
+      <div class="field">
+        <label for="signin-email">Email address</label>
+        <input id="signin-email" name="email" type="email" autocomplete="email" required aria-describedby="signin-email-error" placeholder="alex@example.com">
+        <p class="field__error" id="signin-email-error"></p>
+      </div>
+      <div class="field">
+        <label for="signin-password">Password</label>
+        <input id="signin-password" name="password" type="password" autocomplete="current-password" required minlength="6" aria-describedby="signin-password-error">
+        <p class="field__error" id="signin-password-error"></p>
+      </div>
+
+      <button class="btn btn--primary btn--block" type="submit" id="signin-submit">Sign in <span aria-hidden="true">→</span></button>
+
+      <p class="dialog__switch" id="signin-switch">New here? <button type="button" class="link-inline" id="signin-mode">Create an account</button></p>
+      <p class="dialog__demo">Just looking? <button type="button" class="link-inline" id="signin-demo">Fill in the demo account</button></p>
+      <p class="small-print">One artwork each month. Reviewed before it goes live.</p>
+    </form>
+  </dialog>
+
+  <!-- ----------------------------------------------- 4–6. Submit: form → preview → confirmation -->
+  <dialog id="submit" class="dialog dialog--card dialog--wide" aria-labelledby="submit-title">
+    <!-- Step 1: the form -->
+    <form id="submit-form" class="step" data-step="form" novalidate>
+      <button class="icon-btn dialog__x" type="button" data-close aria-label="Close and keep my draft">✕</button>
+      <div class="step__head">
+        <p class="eyebrow">01 / YOUR ARTWORK</p>
+        <p class="pill pill--soft" id="slot-pill">This month's slot available · 1 of 1</p>
+      </div>
+      <h2 id="submit-title" class="dialog__title">Show us your perspective.</h2>
+
+      <div id="submit-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+
+      <div class="submit-grid">
+        <div class="submit-grid__media">
+          <!-- The <label> is the drop zone, so a click anywhere opens the file
+               picker. The real <input> stays in the tab order (visually hidden),
+               so keyboard and screen-reader users can use it normally. -->
+          <label class="dropzone" id="dropzone" for="art-file">
+            <input class="visually-hidden" id="art-file" name="image" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="art-file-hint art-file-error">
+            <span class="dropzone__empty">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 36V12M14 22l10-10 10 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="dropzone__title">Choose artwork</span>
+              <span class="dropzone__hint" id="art-file-hint">or drop it here · JPG, PNG or WebP · up to 10 MB</span>
+            </span>
+            <img class="dropzone__preview" id="art-preview" alt="" hidden>
+          </label>
+          <p class="file-meta" id="file-meta" hidden><span class="file-meta__ok">✓ <span id="file-name"></span> · <span id="file-size"></span></span> <button type="button" class="link-inline" id="file-replace">Replace</button></p>
+          <p class="field__error" id="art-file-error"></p>
+          <p class="submit-note">One submission per calendar month.<br>Your work stays private until approved.</p>
+        </div>
+
+        <div class="submit-grid__fields">
+          <div class="field">
+            <label for="art-title">Artwork title <span class="req">required</span></label>
+            <input id="art-title" name="title" maxlength="80" required aria-describedby="art-title-error" autocomplete="off">
+            <p class="field__error" id="art-title-error"></p>
+          </div>
+          <div class="field">
+            <label for="art-desc">Description <span class="opt">optional</span></label>
+            <textarea id="art-desc" name="description" rows="3" maxlength="280" aria-describedby="art-desc-count"></textarea>
+            <p class="field__hint" id="art-desc-count" aria-live="polite">0 / 280</p>
+          </div>
+          <div class="field">
+            <label for="art-medium">Medium</label>
+            <select id="art-medium" name="medium"></select>
+          </div>
+          <div class="field">
+            <label for="art-alt">Image description · for screen readers <span class="req">required</span></label>
+            <textarea id="art-alt" name="alt" rows="2" maxlength="300" required aria-describedby="art-alt-hint art-alt-error"></textarea>
+            <p class="field__hint" id="art-alt-hint">Describe what someone would see, e.g. “A moon above layered blue hills and a quiet lake.”</p>
+            <p class="field__error" id="art-alt-error"></p>
+          </div>
+          <div class="field field--check">
+            <input type="checkbox" id="art-owns" name="owns" required aria-describedby="art-owns-error">
+            <label for="art-owns">I created this work and have the right to share it.</label>
+            <p class="field__error" id="art-owns-error"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step__foot">
+        <p class="step__next">Next: preview your exhibition label</p>
+        <button class="btn btn--primary" type="submit">Preview submission <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+
+    <!-- Step 2: preview as an exhibition label -->
+    <section class="step" data-step="preview" hidden aria-labelledby="preview-title">
+      <button class="icon-btn dialog__x" type="button" data-close aria-label="Close and keep my draft">✕</button>
+      <div class="step__head"><p class="eyebrow">02 / REVIEW YOUR SUBMISSION</p></div>
+      <h2 id="preview-title" class="dialog__title" tabindex="-1">A final look before you send.</h2>
+      <div class="preview">
+        <div class="preview__wall">
+          <figure class="preview__frame"><img id="preview-img" alt=""></figure>
+        </div>
+        <div class="preview__label wall-label">
+          <p class="wall-label__artist" id="preview-artist"></p>
+          <h3 class="wall-label__title" id="preview-title-text"></h3>
+          <p class="wall-label__meta" id="preview-meta"></p>
+          <p class="wall-label__desc" id="preview-desc"></p>
+          <p class="wall-label__alt"><span>Alt text</span> <span id="preview-alt"></span></p>
+        </div>
+      </div>
+      <p class="preview__note"><span aria-hidden="true">✳</span> A moderator will check your work before it goes live. Until then, only you can see it.</p>
+      <div id="send-error" class="error-summary" role="alert" hidden></div>
+      <div class="step__foot">
+        <button class="link-arrow" type="button" id="preview-back"><span aria-hidden="true">←</span> Edit details</button>
+        <button class="btn btn--primary" type="button" id="preview-send">Send for review <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <!-- Step 3: confirmation -->
+    <section class="step step--center" data-step="done" hidden aria-labelledby="done-title">
+      <button class="icon-btn dialog__x" type="button" data-close aria-label="Close">✕</button>
+      <svg class="check-draw" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+      <p class="eyebrow eyebrow--center">SUBMISSION RECEIVED</p>
+      <h2 id="done-title" class="dialog__title" tabindex="-1">Your next chapter is in review.</h2>
+      <p class="dialog__sub">Your artwork is private until it is verified and approved.<br>We'll email you when the review is complete.</p>
+      <div class="status-card">
+        <img id="done-thumb" alt="">
+        <div>
+          <p class="status-card__title" id="done-title-text"></p>
+          <p class="status-card__status">Status: <strong>Pending review</strong> · Not public</p>
+        </div>
+      </div>
+      <p class="small-print" id="done-slot"></p>
+      <button class="btn btn--primary" type="button" data-close>Back to exhibition <span aria-hidden="true">→</span></button>
+    </section>
+  </dialog>
+
+  <!-- ----------------------------------------------- 8. My submission -->
+  <dialog id="mysub" class="dialog dialog--card dialog--medium" aria-labelledby="mysub-title">
+    <div class="card-form">
+      <button class="icon-btn dialog__x" type="button" data-close aria-label="Close">✕</button>
+      <p class="eyebrow" id="mysub-eyebrow">YOUR EXHIBITION</p>
+      <h2 id="mysub-title" class="dialog__title">One month. One new perspective.</h2>
+      <!-- Content depends on the state (pending / approved / rejected / open), built in app.js -->
+      <div id="mysub-body"></div>
+    </div>
+  </dialog>
+
+  <!-- ----------------------------------------------- 7. "Time passes" interstitial -->
+  <dialog id="interstitial" class="dialog dialog--interstitial" aria-labelledby="inter-title">
+    <div class="interstitial">
+      <svg class="interstitial__star" viewBox="0 0 100 100" aria-hidden="true"><g stroke="currentColor" stroke-width="10" stroke-linecap="round"><path d="M50 8V92"/><path d="M8 50H92"/><path d="M20.3 20.3L79.7 79.7"/><path d="M79.7 20.3L20.3 79.7"/></g></svg>
+      <p class="eyebrow eyebrow--center">TIME PASSES / MODERATOR REVIEW</p>
+      <h2 id="inter-title" class="interstitial__title">A new voice joins the <em>exhibition.</em></h2>
+      <p class="interstitial__sub">Later, after verification and approval</p>
+      <ol class="interstitial__steps" aria-label="Review progress">
+        <li data-istep="0"><span class="tick" aria-hidden="true">✓</span> Verified</li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li data-istep="1"><span class="tick" aria-hidden="true">✓</span> Approved</li>
+        <li class="arrow" aria-hidden="true">→</li>
+        <li data-istep="2"><span class="tick" aria-hidden="true">✳</span> Published</li>
+      </ol>
+      <button class="btn btn--lime" type="button" id="inter-continue">See it on the wall <span aria-hidden="true">→</span></button>
+    </div>
+  </dialog>
+
+  <!-- ===================================================== Toast, demo panel, cursor -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true"><div id="toast" class="toast" hidden></div></div>
+
+  <aside id="demo" class="demo" aria-labelledby="demo-title" hidden>
+    <div class="demo__head">
+      <h2 id="demo-title">Demo controls</h2>
+      <button class="icon-btn icon-btn--small" type="button" id="demo-close" aria-label="Close demo controls">✕</button>
+    </div>
+    <p class="demo__clock">Demo date: <strong id="demo-date"></strong></p>
+    <div class="demo__actions">
+      <button type="button" class="demo__btn" data-demo="approve">✓ Approve my pending work</button>
+      <button type="button" class="demo__btn" data-demo="reject">✕ Reject my pending work</button>
+      <button type="button" class="demo__btn" data-demo="next-month">→ Jump to next month</button>
+      <button type="button" class="demo__btn" data-demo="today">↺ Back to today's date</button>
+      <a class="demo__btn" href="moderator.html" target="_blank" rel="noopener">Open moderator queue ↗</a>
+      <button type="button" class="demo__btn demo__btn--danger" data-demo="reset">Reset all data</button>
+    </div>
+    <p class="demo__hint">Press <kbd>D</kbd> to hide. Demo account: demo@common.art / gallery123</p>
+  </aside>
+
+  <div class="cursor" aria-hidden="true"><span>View</span></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

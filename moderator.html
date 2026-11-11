@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review queue · COMMON</title>
+  <!-- Keep the moderator page out of search results. (A real one would sit behind server auth.) -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mod-main">Skip to the review queue</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="COMMON, back to the exhibition">
+        <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="12" stroke-linecap="round"><path d="M50 8V92"/><path d="M8 50H92"/><path d="M20.3 20.3L79.7 79.7"/><path d="M79.7 20.3L20.3 79.7"/></g>
+        </svg>
+        <span class="brand__word">COMMON</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html">← Back to the exhibition</a>
+      </nav>
+      <div class="site-header__right">
+        <button id="mod-signout" class="btn btn--ghost" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mod-main" class="mod-main" tabindex="-1">
+    <p class="eyebrow">BACK OF HOUSE · MODERATION</p>
+    <h1 class="mod-title">The review <em>queue</em>.</h1>
+
+    <!-- Shown when signed out -->
+    <section id="mod-login-wrap" aria-labelledby="mod-login-title" hidden>
+      <form id="mod-login" class="mod-login card-form" novalidate>
+        <h2 id="mod-login-title" class="dialog__title">Moderators only.</h2>
+        <p class="dialog__sub">Every work is checked by a person before it hangs on the wall.</p>
+        <div id="mod-errors" class="error-summary" role="alert" tabindex="-1" hidden></div>
+        <div class="field">
+          <label for="mod-email">Username</label>
+          <input id="mod-email" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required aria-describedby="mod-email-error">
+          <p class="field__error" id="mod-email-error"></p>
+        </div>
+        <div class="field">
+          <label for="mod-password">Password</label>
+          <input id="mod-password" type="password" autocomplete="current-password" required aria-describedby="mod-password-error">
+          <p class="field__error" id="mod-password-error"></p>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit" style="margin-top:20px">Open the queue <span aria-hidden="true">→</span></button>
+        <p class="demo-creds" id="demo-creds" hidden>Offline demo login (not secure, see README):<br>moderator / review-demo</p>
+      </form>
+    </section>
+
+    <!-- Shown when signed in -->
+    <section id="mod-queue-wrap" aria-label="Submissions" hidden>
+      <div class="mod-toolbar">
+        <div class="tabs" role="tablist" aria-label="Submission status">
+          <button class="tab" role="tab" id="tab-pending" aria-controls="queue-panel" aria-selected="true" data-tab="pending">Pending <span class="count" id="count-pending">0</span></button>
+          <button class="tab" role="tab" id="tab-approved" aria-controls="queue-panel" aria-selected="false" tabindex="-1" data-tab="approved">Approved <span class="count" id="count-approved">0</span></button>
+          <button class="tab" role="tab" id="tab-rejected" aria-controls="queue-panel" aria-selected="false" tabindex="-1" data-tab="rejected">Rejected <span class="count" id="count-rejected">0</span></button>
+        </div>
+        <p class="small-print" style="margin:0 0 10px">Oldest first in Pending, so nobody waits longest.</p>
+      </div>
+      <div id="queue-panel" role="tabpanel" aria-labelledby="tab-pending" tabindex="0">
+        <ul id="queue" class="queue"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-region" aria-live="polite" aria-atomic="true"><div id="toast" class="toast" hidden></div></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/moderator.js"></script>
+</body>
+</html>

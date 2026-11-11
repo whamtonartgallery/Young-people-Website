@@ -1,0 +1,29 @@
+COMMON: start here
+==================
+
+Everything you need is in this folder.
+
+1. JUST LOOK AT IT (no setup)
+   Double-click index.html. It runs as an offline demo in your browser.
+   Press D for demo controls. Demo login: demo@common.art / gallery123
+   Moderator page (moderator.html): moderator / review-demo
+
+2. PUT IT ONLINE WITH A REAL MYSQL DATABASE
+   Open DEPLOY.md and follow steps 1 to 7 (about 30 minutes).
+   You only need a GitHub account and a Railway account.
+
+What's inside
+-------------
+index.html, moderator.html   the website pages
+css/, js/, assets/           styles, scripts, logo and artworks
+server/                      the Node.js server (connects to MySQL)
+database/schema.sql          the MySQL tables (based on your Workbench model)
+package.json                 tells the host what to install and run
+.env.example                 settings template (only for running on your own computer)
+.gitignore                   keeps secrets and installed packages out of GitHub
+README.md                    how it all works
+DEPLOY.md                    step-by-step hosting guide
+
+Upload EVERYTHING in this folder to GitHub, including the hidden files
+.gitignore and .env.example. On a Mac, press Cmd+Shift+. in Finder to show
+hidden files. They're helpful but not required for the site to work.
