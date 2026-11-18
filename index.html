@@ -41,6 +41,18 @@
         </button>
       </div>
     </div>
+    <section id="options-menu" class="options-menu" aria-labelledby="options-title" hidden>
+      <div class="options-menu__heading"><div><p class="options-menu__eyebrow">MAKE YOURSELF AT HOME</p><h2 id="options-title">Options</h2></div><button id="options-close" class="options-menu__close" type="button" aria-label="Close options menu">×</button></div>
+      <div class="options-group">
+        <h3>Accessibility</h3>
+        <div class="options-control"><div><label for="access-text-size">Text size</label><p>Adjust the size of text across the website.</p></div><select id="access-text-size"><option value="normal">Default</option><option value="large">Large</option><option value="larger">Extra large</option></select></div>
+        <label class="options-switch"><span><strong>High contrast</strong><small>Make text and interface elements easier to distinguish.</small></span><input id="access-contrast" type="checkbox"><span class="options-switch__track" aria-hidden="true"></span></label>
+        <label class="options-switch"><span><strong>Reduce motion</strong><small>Limit animations and visual movement.</small></span><input id="access-motion" type="checkbox"><span class="options-switch__track" aria-hidden="true"></span></label>
+        <label class="options-switch"><span><strong>Dyslexia-friendly font</strong><small>Use a simpler alternative typeface.</small></span><input id="access-dyslexia" type="checkbox"><span class="options-switch__track" aria-hidden="true"></span></label>
+        <a class="btn btn--primary" href="ms-settings:easeofaccess-display">Open all Windows Accessibility Settings</a>
+      </div>
+      <div class="options-menu__footer"><button id="access-reset" class="options-reset" type="button">Reset accessibility settings</button></div>
+    </section>
   </header>
 
   <main id="top">
