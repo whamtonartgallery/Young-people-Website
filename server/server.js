@@ -226,6 +226,97 @@ app.post('/api/login', handle(async (req, res) => {
 
 app.post('/api/logout', (req, res) => { clearSession(res, ARTIST_COOKIE); res.json({ ok: true }); });
 
+
+/* ------------------------------------------------------- Account settings */
+// Return only the signed-in artist's own profile fields.
+app.get('/api/me/profile', requireArtist, handle(async (req, res) => {
+  const [rows] = await pool.query(
+    'SELECT Name, Handle, Email, AgeRange, Location, Bio, ContactLink FROM Artist WHERE idArtist = ?',
+    [req.artistId]);
+  if (!rows.length) return fail(res, 404, 'This account could not be found.');
+  const a = rows[0];
+  res.json({ profile: {
+    name: a.Name, handle: a.Handle, email: a.Email,
+    ageRange: a.AgeRange || '', location: a.Location || '',
+    bio: a.Bio || '', contactLink: a.ContactLink || ''
+  }});
+}));
+
+// Update display name and optional profile information.
+app.patch('/api/me/profile', requireArtist, handle(async (req, res) => {
+  const name = String(req.body.name || '').trim();
+  const ageRange = String(req.body.ageRange || '').trim();
+  const location = String(req.body.location || '').trim();
+  const bio = String(req.body.bio || '').trim();
+  const contactLink = String(req.body.contactLink || '').trim();
+
+  if (!name || name.length > 100) return fail(res, 400, 'Enter a display name (up to 100 characters).', 'name');
+  if (ageRange.length > 20) return fail(res, 400, 'Age range must be 20 characters or fewer.', 'ageRange');
+  if (location.length > 100) return fail(res, 400, 'Location must be 100 characters or fewer.', 'location');
+  if (bio.length > 2000) return fail(res, 400, 'Bio must be 2,000 characters or fewer.', 'bio');
+  if (contactLink.length > 255) return fail(res, 400, 'Contact link must be 255 characters or fewer.', 'contactLink');
+  if (contactLink && !/^https?:\/\/\S+$/i.test(contactLink)) {
+    return fail(res, 400, 'Enter a full link beginning with https:// or http://.', 'contactLink');
+  }
+
+  await pool.query(
+    'UPDATE Artist SET Name = ?, AgeRange = ?, Location = ?, Bio = ?, ContactLink = ? WHERE idArtist = ?',
+    [name, ageRange || null, location || null, bio || null, contactLink || null, req.artistId]);
+  res.json({ ok: true });
+}));
+
+// Change email only after checking the current password.
+app.patch('/api/me/email', requireArtist, handle(async (req, res) => {
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const currentPassword = String(req.body.currentPassword || '');
+  if (!EMAIL_RE.test(email)) return fail(res, 400, 'Enter a valid email address.', 'email');
+  if (!currentPassword) return fail(res, 400, 'Enter your current password to change your email.', 'currentPassword');
+
+  const [rows] = await pool.query('SELECT PasswordHash FROM Artist WHERE idArtist = ?', [req.artistId]);
+  if (!rows.length || !(await bcrypt.compare(currentPassword, rows[0].PasswordHash))) {
+    return fail(res, 401, 'Your current password is incorrect.', 'currentPassword');
+  }
+  try {
+    const [result] = await pool.query('UPDATE Artist SET Email = ? WHERE idArtist = ?', [email, req.artistId]);
+    if (!result.affectedRows) return fail(res, 404, 'This account could not be found.');
+    res.json({ ok: true, email });
+  } catch (err) {
+    if (err.code === 'ER_DUP_ENTRY') return fail(res, 409, 'An account already uses that email address.', 'email');
+    throw err;
+  }
+}));
+
+// Change password after verifying the current password.
+app.patch('/api/me/password', requireArtist, handle(async (req, res) => {
+  const currentPassword = String(req.body.currentPassword || '');
+  const newPassword = String(req.body.newPassword || '');
+  if (!currentPassword) return fail(res, 400, 'Enter your current password.', 'currentPassword');
+  if (newPassword.length < 8) return fail(res, 400, 'Your new password must contain at least 8 characters.', 'newPassword');
+  if (newPassword.length > 200) return fail(res, 400, 'Your new password is too long.', 'newPassword');
+
+  const [rows] = await pool.query('SELECT PasswordHash FROM Artist WHERE idArtist = ?', [req.artistId]);
+  if (!rows.length || !(await bcrypt.compare(currentPassword, rows[0].PasswordHash))) {
+    return fail(res, 401, 'Your current password is incorrect.', 'currentPassword');
+  }
+  const hash = await bcrypt.hash(newPassword, 12);
+  await pool.query('UPDATE Artist SET PasswordHash = ? WHERE idArtist = ?', [hash, req.artistId]);
+  res.json({ ok: true });
+}));
+
+// Permanently delete the signed-in artist. Existing foreign keys cascade to
+// their artworks and submissions; the current session cookie is then cleared.
+app.delete('/api/me', requireArtist, handle(async (req, res) => {
+  const password = String(req.body.password || '');
+  if (!password) return fail(res, 400, 'Enter your password to confirm account deletion.', 'password');
+  const [rows] = await pool.query('SELECT PasswordHash FROM Artist WHERE idArtist = ?', [req.artistId]);
+  if (!rows.length || !(await bcrypt.compare(password, rows[0].PasswordHash))) {
+    return fail(res, 401, 'Your password is incorrect.', 'password');
+  }
+  await pool.query('DELETE FROM Artist WHERE idArtist = ?', [req.artistId]);
+  clearSession(res, ARTIST_COOKIE);
+  res.json({ ok: true });
+}));
+
 // The public exhibition: approved works only.
 app.get('/api/works', handle(async (req, res) => {
   const [rows] = await pool.query(`${SUBMISSION_SELECT} WHERE s.Status = 'approved' ORDER BY s.ReviewDate DESC LIMIT 500`);
@@ -363,6 +454,7 @@ for (const dir of ['css', 'js', 'assets']) {
 }
 app.get(['/', '/index.html'], (req, res) => res.sendFile(path.join(ROOT, 'index.html')));
 app.get('/moderator.html', (req, res) => res.sendFile(path.join(ROOT, 'moderator.html')));
+app.get('/account-settings.html', (req, res) => res.sendFile(path.join(ROOT, 'account-settings.html')));
 app.use((req, res) => res.status(404).send('Not found'));
 
 // Last resort: log the real error, but don't leak details to visitors.
