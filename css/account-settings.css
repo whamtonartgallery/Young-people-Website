@@ -1,0 +1,40 @@
+/* COMMON account settings page */
+.settings-page { width: min(920px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 3.5rem 0 5rem; }
+.settings-heading { max-width: 680px; margin: 0 0 2.4rem; }
+.settings-back { display: inline-block; margin-bottom: 2.2rem; color: var(--ink-soft); text-decoration: none; font-size: .92rem; }
+.settings-back:hover { color: var(--violet); }
+.settings-title { margin-top: .55rem; font: 500 clamp(2.6rem, 7vw, 4.7rem)/1.02 var(--font-display); letter-spacing: -.045em; }
+.settings-intro { margin-top: 1rem; max-width: 540px; color: var(--ink-soft); font-size: 1.05rem; }
+.settings-status { min-height: 1.4em; margin-top: .8rem; color: var(--violet-deep); font-size: .9rem; }
+.settings-card { background: var(--card); border: 1px solid var(--line); padding: clamp(1.25rem, 4vw, 2.25rem); margin: 1.25rem 0; box-shadow: var(--shadow-soft); }
+.settings-card__heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.settings-card__heading h2 { margin-top: .35rem; font: 500 clamp(1.8rem, 4vw, 2.5rem)/1.1 var(--font-display); letter-spacing: -.025em; }
+.settings-card__heading > p { max-width: 270px; color: var(--muted); font-size: .9rem; }
+.settings-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1.5rem; }
+.settings-form--single { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.settings-field { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+.settings-field--full { grid-column: 1 / -1; }
+.settings-field label { font-weight: 600; font-size: .92rem; }
+.settings-field label span { color: var(--muted); font-weight: 400; }
+.settings-field input, .settings-field textarea { width: 100%; border: 1px solid rgba(23,19,43,.25); border-radius: 2px; background: #fff; padding: .8rem .9rem; }
+.settings-field input:disabled { background: var(--paper); color: var(--muted); cursor: not-allowed; }
+.settings-field textarea { resize: vertical; min-height: 100px; }
+.settings-field small { color: var(--muted); font-size: .82rem; }
+.settings-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: .2rem; }
+.settings-feedback { color: var(--violet-deep); font-size: .9rem; }
+.settings-card--danger { border-color: rgba(180,35,24,.35); }
+.settings-card--danger .settings-card__heading { border-color: rgba(180,35,24,.2); }
+.settings-card--danger .eyebrow { color: var(--danger); }
+.settings-delete-button { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--danger); background: var(--danger); color: #fff; border-radius: 999px; padding: .8em 1.25em; font-weight: 600; }
+.settings-delete-button:hover { background: #8f1c13; }
+.settings-footnote { padding-top: 1.5rem; color: var(--muted); font: .72rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; text-align: center; }
+.settings-home-link { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
+.settings-home-link:hover { color: var(--violet); }
+@media (max-width: 650px) {
+  .settings-page { padding-top: 2.2rem; }
+  .settings-card__heading { display: block; }
+  .settings-card__heading > p { margin-top: .8rem; }
+  .settings-form, .settings-form--single { grid-template-columns: 1fr; }
+  .settings-field--full { grid-column: auto; }
+  .settings-actions { align-items: flex-start; flex-direction: column; }
+}
