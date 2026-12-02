@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account settings · COMMON</title>
+  <meta name="description" content="Manage your COMMON artist account and profile information.">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Instrument+Sans:wght@400..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/account-settings.css">
+</head>
+<body>
+  <a class="skip-link" href="#settings-main">Skip to account settings</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Wolverhampton Arts and Culture, home">
+        <img class="brand__logo" src="assets/wolverhampton-arts-culture-logo.png" alt="Wolverhampton Arts & Culture">
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#exhibition">Exhibition</a>
+        <a href="index.html#community">The community</a>
+        <a href="index.html#how">How it works</a>
+      </nav>
+      <div class="site-header__right">
+        <a class="settings-home-link" href="index.html">Back to exhibition <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings-page" id="settings-main">
+    <div class="settings-heading">
+      <a class="settings-back" href="index.html">← Back to exhibition</a>
+      <p class="eyebrow">YOUR COMMON ACCOUNT</p>
+      <h1 class="settings-title">Account settings.</h1>
+      <p class="settings-intro">Manage your details, update your profile and keep your account secure.</p>
+      <p class="settings-status" id="settings-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <section class="settings-card" aria-labelledby="personal-title">
+      <div class="settings-card__heading">
+        <div><p class="eyebrow">01 / PERSONAL DETAILS</p><h2 id="personal-title">Your profile.</h2></div>
+        <p>These details help people learn a little about the artist behind the work.</p>
+      </div>
+      <form id="profile-form" class="settings-form">
+        <div class="settings-field">
+          <label for="display-name">Display name</label>
+          <input id="display-name" name="name" maxlength="100" required autocomplete="name">
+          <small>Your name as it appears on your artist profile.</small>
+        </div>
+        <div class="settings-field">
+          <label for="artist-handle">Artist username</label>
+          <input id="artist-handle" disabled aria-describedby="handle-note">
+          <small id="handle-note">Your public @username cannot be changed here.</small>
+        </div>
+        <div class="settings-field">
+          <label for="age-range">Age range <span>(optional)</span></label>
+          <input id="age-range" name="ageRange" maxlength="20" placeholder="e.g. 18–24">
+        </div>
+        <div class="settings-field">
+          <label for="location">Location <span>(optional)</span></label>
+          <input id="location" name="location" maxlength="100" placeholder="e.g. Wolverhampton">
+        </div>
+        <div class="settings-field settings-field--full">
+          <label for="bio">Profile information <span>(optional)</span></label>
+          <textarea id="bio" name="bio" rows="4" maxlength="2000" placeholder="Tell the community a little about yourself and your work."></textarea>
+        </div>
+        <div class="settings-field settings-field--full">
+          <label for="contact-link">Website or contact link <span>(optional)</span></label>
+          <input id="contact-link" name="contactLink" type="url" maxlength="255" placeholder="https://example.com">
+        </div>
+        <div class="settings-actions settings-field--full">
+          <button class="btn btn--primary" type="submit">Save profile <span aria-hidden="true">→</span></button>
+          <p class="settings-feedback" id="profile-feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="settings-card" aria-labelledby="email-title">
+      <div class="settings-card__heading">
+        <div><p class="eyebrow">02 / SIGN-IN DETAILS</p><h2 id="email-title">Email address.</h2></div>
+        <p>Your email is used to sign in to your account.</p>
+      </div>
+      <form id="email-form" class="settings-form settings-form--single">
+        <div class="settings-field">
+          <label for="account-email">Email address</label>
+          <input id="account-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="settings-field">
+          <label for="email-current-password">Current password</label>
+          <input id="email-current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+          <small>Confirm your identity before changing your email.</small>
+        </div>
+        <div class="settings-actions settings-field--full">
+          <button class="btn btn--primary" type="submit">Update email <span aria-hidden="true">→</span></button>
+          <p class="settings-feedback" id="email-feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="settings-card" aria-labelledby="password-title">
+      <div class="settings-card__heading">
+        <div><p class="eyebrow">03 / SECURITY</p><h2 id="password-title">Change password.</h2></div>
+        <p>Choose a password you do not use on other websites.</p>
+      </div>
+      <form id="password-form" class="settings-form settings-form--single">
+        <div class="settings-field">
+          <label for="password-current">Current password</label>
+          <input id="password-current" name="currentPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="settings-field">
+          <label for="password-new">New password</label>
+          <input id="password-new" name="newPassword" type="password" minlength="8" maxlength="200" autocomplete="new-password" required>
+          <small>Use at least 8 characters.</small>
+        </div>
+        <div class="settings-field">
+          <label for="password-confirm">Confirm new password</label>
+          <input id="password-confirm" name="confirmPassword" type="password" minlength="8" maxlength="200" autocomplete="new-password" required>
+        </div>
+        <div class="settings-actions settings-field--full">
+          <button class="btn btn--primary" type="submit">Change password <span aria-hidden="true">→</span></button>
+          <p class="settings-feedback" id="password-feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="settings-card settings-card--danger" aria-labelledby="delete-title">
+      <div class="settings-card__heading">
+        <div><p class="eyebrow">04 / DANGER ZONE</p><h2 id="delete-title">Delete account.</h2></div>
+        <p>Deleting your account is permanent. Your profile, artworks and submissions will be removed and cannot be restored.</p>
+      </div>
+      <form id="delete-form" class="settings-form settings-form--single">
+        <div class="settings-field">
+          <label for="delete-password">Your password</label>
+          <input id="delete-password" name="password" type="password" autocomplete="current-password" required>
+          <small>Enter your password to confirm that this is your account.</small>
+        </div>
+        <div class="settings-actions settings-field--full">
+          <button class="btn settings-delete-button" type="submit">Permanently delete account</button>
+          <p class="settings-feedback" id="delete-feedback" role="status"></p>
+        </div>
+      </form>
+    </section>
+    <p class="settings-footnote">COMMON · A place for your art.</p>
+  </main>
+  <script src="js/account-settings.js"></script>
+</body>
+</html>
