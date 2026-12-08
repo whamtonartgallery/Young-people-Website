@@ -1244,6 +1244,7 @@
   }
 
   function boot() {
+    setupOptionsMenu(); // Initialise accessibility menu
     renderDates();
     renderFilters();
     renderGallery({ force: true });
@@ -1256,7 +1257,7 @@
     setupSubmit();
     setupMySubmission();
     setupAccountMenu();
-    setupOptionsMenu(); // Initialise accessibility menu
+    
     setupDemo();
     setupCursor();
     setupNavHighlight();
