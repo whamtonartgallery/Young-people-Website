@@ -1257,6 +1257,7 @@
     setupSubmit();
     setupMySubmission();
     setupAccountMenu();
+    setupOptionsMenu(); // Initialise accessibility menu
     setupDemo();
     setupCursor();
     setupNavHighlight();
