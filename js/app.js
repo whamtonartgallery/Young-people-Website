@@ -594,7 +594,7 @@
       }
       if (action.dataset.action === 'my-submission') openMySubmission(el.shareBtn);
       if (action.dataset.action === 'account-settings') {
-    window.location.href = 'account.html';}
+    window.location.href = 'account-settings.html';}
     });
     // Close the menu on outside click or Esc.
     document.addEventListener('click', (e) => { if (!el.account.contains(e.target)) closeAccountMenu(); });
