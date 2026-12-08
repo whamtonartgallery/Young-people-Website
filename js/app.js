@@ -592,13 +592,10 @@
           })
           .catch((err) => toast(err.message));
       }
+      if (action.dataset.action === 'my-submission') openMySubmission(el.shareBtn);
       if (action.dataset.action === 'account-settings') {
-          console.log('ACCOUNT SETTINGS CLICKED');
-          console.log('Current URL:', window.location.href);
-          console.log('Navigating to account-settings.html');
-      
-          window.location.assign('/account-settings.html');
-          return;
+        window.location.href = 'account-settings.html';
+        return;
       }
     });
     // Close the menu on outside click or Esc.
