@@ -597,7 +597,7 @@
           console.log('Current URL:', window.location.href);
           console.log('Navigating to account-settings.html');
       
-          window.location.href = '/account-settings.html';
+          window.location.assign('/account-settings.html');
           return;
       }
     });
