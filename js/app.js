@@ -75,6 +75,8 @@
   /* Element references, looked up once. */
   const el = {
     shareBtn: $('#share-btn'),
+    optionsToggle: $('#options-toggle'),
+    optionsMenu: $('#options-menu'),
     account: $('#account'),
     grid: $('#grid'),
     gridStatus: $('#grid-status'),
@@ -528,6 +530,7 @@
       }
     }
   }
+
   function setupOptionsMenu() {
     const controls = { textSize: $('#access-text-size'), contrast: $('#access-contrast'), motion: $('#access-motion'), dyslexia: $('#access-dyslexia') };
     const storageKey = 'common-gallery-accessibility';
@@ -565,6 +568,7 @@
     document.addEventListener('keydown', event => { if (event.key === 'Escape' && !el.optionsMenu.hidden) setOpen(false); });
     applySettings(false);
   }
+
   function setupAccountMenu() {
     el.account.addEventListener('click', (e) => {
       const toggle = e.target.closest('.account__btn');
@@ -588,10 +592,9 @@
           })
           .catch((err) => toast(err.message));
       }
-      if (action.dataset.action === "account-settings") {
-        window.location.href = "account-settings.html";
-      }
       if (action.dataset.action === 'my-submission') openMySubmission(el.shareBtn);
+      if (action.dataset.action === 'account-settings') {
+    window.location.href = 'account.html';}
     });
     // Close the menu on outside click or Esc.
     document.addEventListener('click', (e) => { if (!el.account.contains(e.target)) closeAccountMenu(); });
@@ -1146,7 +1149,8 @@
 
     document.addEventListener('keydown', (e) => {
       // "D" toggles the panel, but never while typing in a field or using shortcuts.
-      if (typeof e.key !== 'string' || e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey) return;      if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (openStack.length) return;
       toggleDemo();
     });
@@ -1292,7 +1296,7 @@
     setupSubmit();
     setupMySubmission();
     setupAccountMenu();
-    setupOptionsMenu(); // Initialise accessibility menu
+    setupOptionsMenu();
     setupDemo();
     setupCursor();
     setupNavHighlight();
