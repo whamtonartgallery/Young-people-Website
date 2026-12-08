@@ -1110,8 +1110,7 @@
 
     document.addEventListener('keydown', (e) => {
       // "D" toggles the panel, but never while typing in a field or using shortcuts.
-      if (e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (typeof e.key !== 'string' || e.key.toLowerCase() !== 'd' || e.metaKey || e.ctrlKey || e.altKey) return;      if (e.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (openStack.length) return;
       toggleDemo();
     });
