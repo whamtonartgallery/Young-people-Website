@@ -528,7 +528,43 @@
       }
     }
   }
+  function setupOptionsMenu() {
+    const controls = { textSize: $('#access-text-size'), contrast: $('#access-contrast'), motion: $('#access-motion'), dyslexia: $('#access-dyslexia') };
+    const storageKey = 'common-gallery-accessibility';
+    const defaults = { textSize: 'normal', contrast: false, motion: !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), dyslexia: false };
+    let settings = { ...defaults };
+    try { const saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); if (saved && typeof saved === 'object') settings = { ...defaults, ...saved }; } catch (_) {}
 
+    function applySettings(save = true) {
+      const root = document.documentElement;
+      root.classList.toggle('access-text-large', settings.textSize === 'large');
+      root.classList.toggle('access-text-larger', settings.textSize === 'larger');
+      root.classList.toggle('access-high-contrast', !!settings.contrast);
+      root.classList.toggle('access-reduce-motion', !!settings.motion);
+      root.classList.toggle('access-dyslexia', !!settings.dyslexia);
+      controls.textSize.value = settings.textSize;
+      controls.contrast.checked = !!settings.contrast;
+      controls.motion.checked = !!settings.motion;
+      controls.dyslexia.checked = !!settings.dyslexia;
+      if (save) { try { localStorage.setItem(storageKey, JSON.stringify(settings)); } catch (_) {} }
+    }
+    function setOpen(open, restoreFocus = true) {
+      el.optionsMenu.hidden = !open;
+      el.optionsToggle.setAttribute('aria-expanded', String(open));
+      el.optionsToggle.setAttribute('aria-label', open ? 'Close options menu' : 'Open options menu');
+      if (open) controls.textSize.focus(); else if (restoreFocus) el.optionsToggle.focus();
+    }
+    el.optionsToggle.addEventListener('click', () => setOpen(el.optionsMenu.hidden));
+    $('#options-close').addEventListener('click', () => setOpen(false));
+    controls.textSize.addEventListener('change', () => { settings.textSize = controls.textSize.value; applySettings(); });
+    controls.contrast.addEventListener('change', () => { settings.contrast = controls.contrast.checked; applySettings(); });
+    controls.motion.addEventListener('change', () => { settings.motion = controls.motion.checked; applySettings(); });
+    controls.dyslexia.addEventListener('change', () => { settings.dyslexia = controls.dyslexia.checked; applySettings(); });
+    $('#access-reset').addEventListener('click', () => { settings = { ...defaults }; applySettings(); controls.textSize.focus(); });
+    document.addEventListener('click', event => { if (!el.optionsMenu.hidden && !el.optionsMenu.contains(event.target) && !el.optionsToggle.contains(event.target)) setOpen(false, false); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !el.optionsMenu.hidden) setOpen(false); });
+    applySettings(false);
+  }
   function setupAccountMenu() {
     el.account.addEventListener('click', (e) => {
       const toggle = e.target.closest('.account__btn');
@@ -1244,7 +1280,6 @@
   }
 
   function boot() {
-    setupOptionsMenu(); // Initialise accessibility menu
     renderDates();
     renderFilters();
     renderGallery({ force: true });
@@ -1257,7 +1292,7 @@
     setupSubmit();
     setupMySubmission();
     setupAccountMenu();
-    
+    setupOptionsMenu(); // Initialise accessibility menu
     setupDemo();
     setupCursor();
     setupNavHighlight();
