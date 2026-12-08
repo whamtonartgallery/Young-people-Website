@@ -592,9 +592,14 @@
           })
           .catch((err) => toast(err.message));
       }
-      if (action.dataset.action === 'my-submission') openMySubmission(el.shareBtn);
       if (action.dataset.action === 'account-settings') {
-    window.location.href = 'account-settings.html';}
+          console.log('ACCOUNT SETTINGS CLICKED');
+          console.log('Current URL:', window.location.href);
+          console.log('Navigating to account-settings.html');
+      
+          window.location.href = '/account-settings.html';
+          return;
+      }
     });
     // Close the menu on outside click or Esc.
     document.addEventListener('click', (e) => { if (!el.account.contains(e.target)) closeAccountMenu(); });
