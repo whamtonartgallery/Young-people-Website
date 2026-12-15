@@ -58,10 +58,13 @@ CREATE TABLE IF NOT EXISTS Artwork (
   Description   TEXT          NULL,
   AltText       VARCHAR(300)  NOT NULL,  -- NEW: image description for screen readers (required on the site)
   Medium        VARCHAR(40)   NOT NULL,  -- NEW: drives the filter pills (Illustration, Painting, ...)
-  ImageURL      VARCHAR(2048) NOT NULL,  -- a URL in object storage (S3 / R2 / Cloudinary), NOT the image bytes
-  ImageWidth    SMALLINT UNSIGNED NULL,  -- NEW: lets the masonry wall reserve space before the image loads
-  ImageHeight   SMALLINT UNSIGNED NULL,  -- NEW
-  DateCreated   DATE          NULL,
+  ImageURL           VARCHAR(2048) NOT NULL,
+  CloudinaryPublicID VARCHAR(255)  NULL,
+  ImageFormat        VARCHAR(20)   NULL,
+  ImageVisibility    ENUM('private', 'public') NOT NULL DEFAULT 'private',
+  ImageWidth         SMALLINT UNSIGNED NULL,
+  ImageHeight        SMALLINT UNSIGNED NULL,
+  DateCreated        DATE          NULL,
   PRIMARY KEY (idArtwork),
   KEY fk_Artwork_Artist_idx (idArtist),
   -- NEW: lets Submission point at (artwork, artist) together, see below.
