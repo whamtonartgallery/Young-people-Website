@@ -84,6 +84,26 @@ function getPrivateImageUrl(publicId, format) {
   );
 }
 
+async function makeImagePublic(publicId) {
+  checkCloudinaryConfig();
+
+  if (!publicId) {
+    throw new Error('Image ID is required.');
+  }
+
+  return cloudinary.uploader.rename(
+    publicId,
+    publicId,
+    {
+      resource_type: 'image',
+      type: 'authenticated',
+      to_type: 'upload',
+      invalidate: true,
+      overwrite: false
+    }
+  );
+}
+
 // Delete an image from Cloudinary when it is no longer needed.
 async function deleteImage(publicId) {
   checkCloudinaryConfig();
@@ -98,6 +118,7 @@ async function deleteImage(publicId) {
 module.exports = {
   uploadPrivateImage,
   getPrivateImageUrl,
+  makeImagePublic,
   deleteImage
 };
 
