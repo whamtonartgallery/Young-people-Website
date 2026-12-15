@@ -61,6 +61,29 @@ function uploadPrivateImage(buffer, format) {
   });
 }
 
+// Generate a temporary URL for retrieving a private image.
+// This URL must only be used by the backend, not exposed publicly.
+function getPrivateImageUrl(publicId, format) {
+  checkCloudinaryConfig();
+
+  if (!publicId || !format) {
+    throw new Error('Image ID and format are required.');
+  }
+
+  const expiresAt = Math.floor(Date.now() / 1000) + 300;
+
+  return cloudinary.utils.private_download_url(
+    publicId,
+    format,
+    {
+      resource_type: 'image',
+      type: 'authenticated',
+      expires_at: expiresAt,
+      attachment: false
+    }
+  );
+}
+
 // Delete an image from Cloudinary when it is no longer needed.
 async function deleteImage(publicId) {
   checkCloudinaryConfig();
@@ -74,6 +97,7 @@ async function deleteImage(publicId) {
 
 module.exports = {
   uploadPrivateImage,
+  getPrivateImageUrl,
   deleteImage
 };
 
