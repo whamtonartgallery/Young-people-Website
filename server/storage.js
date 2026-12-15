@@ -87,22 +87,40 @@ function getPrivateImageUrl(publicId, format) {
 async function makeImagePublic(publicId) {
   checkCloudinaryConfig();
 
-  if (!publicId) {
-    throw new Error('Image ID is required.');
+  const privatePrefix = 'common-gallery/private/';
+  const approvedPrefix = 'common-gallery/approved/';
+
+  if (!publicId || !publicId.startsWith(privatePrefix)) {
+    throw new Error('Invalid private image ID.');
   }
 
-  return cloudinary.uploader.rename(
+  // Create a separate ID for the approved image.
+  const fileName = publicId.substring(privatePrefix.length);
+  const approvedPublicId = approvedPrefix + fileName;
+
+  // Change the asset from authenticated to public delivery.
+  const result = await cloudinary.uploader.rename(
     publicId,
-    publicId,
+    approvedPublicId,
     {
       resource_type: 'image',
       type: 'authenticated',
       to_type: 'upload',
-      invalidate: true,
-      overwrite: false
+      overwrite: false,
+      invalidate: true
     }
   );
+
+  return {
+    publicId: result.public_id,
+    format: result.format,
+    width: result.width,
+    height: result.height,
+    resourceType: result.resource_type,
+    type: result.type
+  };
 }
+
 
 // Delete an image from Cloudinary when it is no longer needed.
 async function deleteImage(publicId) {
