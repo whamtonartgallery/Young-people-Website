@@ -24,6 +24,12 @@ const cookieParser = require('cookie-parser');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { pool, migrate, ensureAdmin } = require('./db');
+const {
+  uploadPrivateImage,
+  getPrivateImageUrl,
+  makeImagePublic,
+  deleteImage
+} = require('./storage');
 
 /* ---------------------------------------------------------------- Settings
    All configuration comes from environment variables, so the same code runs
